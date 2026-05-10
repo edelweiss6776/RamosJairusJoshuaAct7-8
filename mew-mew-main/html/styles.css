@@ -1,0 +1,994 @@
+/* ======================== */
+/* CSS VARIABLES & ROOT     */
+/* ======================== */
+:root {
+    /* Color Palette */
+    --primary-color: #0A2540;
+    --secondary-color: #006666;
+    --accent-color: #0077B6;
+    --text-dark: #222222;
+    --text-light: #555555;
+    --bg-light: #F5F5F5;
+    --bg-white: #FFFFFF;
+    --bg-off-white: #FAFAFA;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --border-color: #E0E0E0;
+    
+    /* Typography */
+    --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-size-base: 1rem;
+    --font-size-large: 1.25rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 2rem;
+    --font-size-3xl: 2.5rem;
+    --line-height-base: 1.7;
+    --line-height-heading: 1.2;
+    --letter-spacing-base: 0.5px;
+    --letter-spacing-heading: 1px;
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 4rem;
+    
+    /* Effects */
+    --box-shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --box-shadow-medium: 0 8px 20px rgba(0, 0, 0, 0.12);
+    --box-shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.15);
+    --border-radius: 8px;
+    --border-radius-large: 12px;
+    --transition-smooth: all 0.3s ease;
+    
+    /* Dark Mode */
+    --dark-mode: 0;
+}
+
+/* Dark Mode Support */
+html[style*="--dark-mode: 1"] {
+    --primary-color: #E8F4F8;
+    --text-dark: #F0F0F0;
+    --text-light: #D0D0D0;
+    --bg-light: #1A1A1A;
+    --bg-white: #242424;
+    --bg-off-white: #2A2A2A;
+    --border-color: #404040;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+/* ======================== */
+/* RESET & GLOBAL STYLES   */
+/* ======================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--text-dark);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    letter-spacing: var(--letter-spacing-base);
+    word-spacing: 1.2px;
+    transition: background-image 0.8s ease, background-color 0.8s ease;
+}
+
+/* Background Theme - Home (Blue with castle image) */
+body.theme-home {
+    background-image: linear-gradient(135deg, rgba(74, 144, 226, 0.3) 0%, rgba(74, 144, 226, 0.2) 100%), url('images/bg-home.jpg');
+}
+
+/* Background Theme - Profile (Color castle image) */
+body.theme-profile {
+    background-image: linear-gradient(135deg, rgba(226, 86, 74, 0.3) 0%, rgba(226, 86, 74, 0.2) 100%), url('images/bg-profile.jpg');
+}
+
+/* Background Theme - Preferences (B&W castle image) */
+body.theme-preferences {
+    background-image: linear-gradient(135deg, rgba(64, 199, 119, 0.3) 0%, rgba(64, 199, 119, 0.2) 100%), url('images/bg-preferences.jpg');
+}
+
+/* ======================== */
+/* HEADER & NAVIGATION     */
+/* ======================== */
+.header {
+    background-color: var(--bg-white);
+    box-shadow: var(--box-shadow-soft);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 3px solid var(--accent-color);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+}
+
+.logo-section {
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: var(--letter-spacing-heading);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius);
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--accent-color);
+    transition: width var(--transition-smooth);
+}
+
+.nav-link:hover {
+    color: var(--accent-color);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* ======================== */
+/* HERO SECTION            */
+/* ======================== */
+.hero {
+    background: var(--bg-white);
+    padding: var(--spacing-2xl) var(--spacing-lg);
+    text-align: center;
+    box-shadow: var(--box-shadow-soft);
+    margin: var(--spacing-xl) 0;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto var(--spacing-xl);
+    box-shadow: var(--box-shadow-medium);
+}
+
+.hero-title {
+    font-size: var(--font-size-3xl);
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-heading);
+}
+
+.hero-subtitle {
+    font-size: var(--font-size-large);
+    color: var(--text-light);
+    line-height: 1.8;
+}
+
+/* ======================== */
+/* MAIN CONTAINER          */
+/* ======================== */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+}
+
+/* ======================== */
+/* SECTIONS                */
+/* ======================== */
+.section {
+    background-color: var(--bg-white);
+    border-radius: var(--border-radius-large);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--box-shadow-soft);
+    transition: var(--transition-smooth);
+}
+
+.section:hover {
+    box-shadow: var(--box-shadow-hover);
+    transform: translateY(-2px);
+}
+
+.section-title {
+    font-size: var(--font-size-2xl);
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-lg);
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-heading);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 3px solid var(--accent-color);
+    display: inline-block;
+}
+
+.section-content {
+    color: var(--text-light);
+    line-height: 1.8;
+}
+
+.section-content p {
+    margin-bottom: var(--spacing-md);
+    text-align: justify;
+}
+
+.section-content p:last-child {
+    margin-bottom: 0;
+}
+
+.bio-text {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1.9;
+    letter-spacing: 0.3px;
+    text-align: left;
+}
+
+/* ======================== */
+/* DETAILS GRID            */
+/* ======================== */
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+   box-shadow: var(--box-shadow-soft);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.profile-table thead {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.profile-table th {
+    padding: var(--spacing-md);
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: var(--letter-spacing-heading);
+    border: 1px solid var(--border-color);
+}
+
+.profile-table td {
+    padding: var(--spacing-md);
+    border: 1px solid var(--border-color);
+    line-height: 1.6;
+}
+
+.profile-table tbody tr {
+    transition: var(--transition-smooth);
+}
+
+.profile-table tbody tr:hover {
+    background-color: rgba(0, 102, 102, 0.05);
+}
+
+.profile-table tbody tr:nth-child(even) {
+    background-color: var(--bg-off-white);
+}
+
+/* ======================== */
+/* FORM STYLES             */
+/* ======================== */
+.preference-form {
+    margin-top: var(--spacing-lg);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-base);
+    letter-spacing: var(--letter-spacing-heading);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: var(--spacing-md);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    color: var(--text-dark);
+    background-color: var(--bg-off-white);
+    transition: var(--transition-smooth);
+    line-height: 1.6;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #999;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.1);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group select {
+    height: 44px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* ======================== */
+/* BUTTONS                 */
+/* ======================== */
+.btn-primary {
+    background-color: var(--accent-color);
+    color: white;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border: none;
+    border-radius: var(--border-radius-large);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    box-shadow: var(--box-shadow-soft);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-3px);
+    box-shadow: var(--box-shadow-hover);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+/* ======================== */
+/* FOOTER                  */
+/* ======================== */
+.footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: var(--spacing-2xl) var(--spacing-lg);
+    margin-top: var(--spacing-2xl);
+    box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.footer-content p {
+    margin-bottom: var(--spacing-md);
+    letter-spacing: var(--letter-spacing-base);
+}
+
+.footer-content .social-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: var(--border-radius);
+    transition: var(--transition-smooth);
+    display: inline;
+    border: none;
+    padding: 0;
+}
+
+.footer-content .social-link:hover {
+    text-decoration: underline;
+    color: #FFD700;
+}
+
+/* ======================== */
+/* GRADE CALCULATOR        */
+/* ======================== */
+
+/* Grade Calculator Section */
+.grade-calculator-section {
+    border: 3px solid var(--accent-color);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(250, 250, 250, 0.9) 100%);
+}
+
+/* Message Display */
+.grade-message {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--spacing-lg);
+    font-weight: 600;
+    border-left: 4px solid;
+    animation: slideInDown 0.3s ease;
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.grade-message-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-left-color: #28a745;
+}
+
+.grade-message-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-left-color: #dc3545;
+}
+
+.grade-message-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border-left-color: #ffc107;
+}
+
+.grade-message-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border-left-color: #0077B6;
+}
+
+/* Grade Setup Container */
+.grade-setup-container {
+    background-color: #F5F5F5;
+    border: 2px solid #E0E0E0;
+    border-radius: var(--border-radius-large);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    transition: var(--transition-smooth);
+}
+
+.grade-setup-container:hover {
+    border-color: var(--accent-color);
+    box-shadow: var(--box-shadow-medium);
+}
+
+.grade-setup-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.grade-setup-label {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: var(--font-size-large);
+    letter-spacing: var(--letter-spacing-heading);
+}
+
+.grade-setup-input {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    color: var(--text-dark);
+    background-color: white;
+    transition: var(--transition-smooth);
+}
+
+.grade-setup-input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.1);
+}
+
+.grade-setup-input::placeholder {
+    color: #999;
+}
+
+.grade-btn-setup {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-xl);
+}
+
+/* Grade Input Container */
+.grade-input-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Grade Subject Section */
+.grade-subject-section {
+    background-color: #FAFAFA;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    padding: var(--spacing-lg);
+    transition: var(--transition-smooth);
+    box-shadow: var(--box-shadow-soft);
+}
+
+.grade-subject-section:hover {
+    border-color: var(--accent-color);
+    box-shadow: var(--box-shadow-medium);
+    transform: translateY(-4px);
+}
+
+.grade-subject-header {
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.grade-subject-title {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 0;
+    letter-spacing: var(--letter-spacing-heading);
+}
+
+/* Grade Form Grid */
+.grade-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+}
+
+/* Grade Input Group */
+.grade-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.grade-label {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: var(--font-size-base);
+    letter-spacing: var(--letter-spacing-base);
+}
+
+.grade-input {
+    padding: var(--spacing-md);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    color: var(--text-dark);
+    background-color: white;
+    transition: var(--transition-smooth);
+    height: 44px;
+}
+
+.grade-input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.1);
+}
+
+.grade-input:hover {
+    border-color: var(--secondary-color);
+}
+
+.grade-input::placeholder {
+    color: #999;
+}
+
+/* Grade Input Validation States */
+.grade-input:valid {
+    border-left: 4px solid #28a745;
+}
+
+.grade-input:invalid {
+    border-left: 4px solid #dc3545;
+}
+
+/* Grade Button Group */
+.grade-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin: var(--spacing-lg) 0;
+    justify-content: center;
+}
+
+.grade-btn-action {
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-weight: 600;
+    border-radius: var(--border-radius-large);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    border: none;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    box-shadow: var(--box-shadow-soft);
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-3px);
+    box-shadow: var(--box-shadow-hover);
+}
+
+.btn-secondary:active {
+    transform: translateY(-1px);
+}
+
+.btn-tertiary {
+    background-color: #dc3545;
+    color: white;
+    box-shadow: var(--box-shadow-soft);
+}
+
+.btn-tertiary:hover {
+    background-color: #c82333;
+    transform: translateY(-3px);
+    box-shadow: var(--box-shadow-hover);
+}
+
+.btn-tertiary:active {
+    transform: translateY(-1px);
+}
+
+/* Grade Results Container */
+.grade-results-container {
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    background-color: #F5F5F5;
+    border-radius: var(--border-radius-large);
+    border: 2px solid var(--accent-color);
+}
+
+/* Grade Results Table */
+.grade-results-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: var(--border-radius-large);
+    overflow: hidden;
+    box-shadow: var(--box-shadow-soft);
+}
+
+.grade-results-header-row {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+}
+
+.grade-results-header-row th {
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-align: left;
+    font-weight: 700;
+    letter-spacing: var(--letter-spacing-heading);
+    border: 1px solid #E0E0E0;
+}
+
+.grade-results-row {
+    transition: var(--transition-smooth);
+    border-bottom: 1px solid #E0E0E0;
+}
+
+.grade-results-row:hover {
+    background-color: #F9F9F9;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    transform: scale(1.01);
+}
+
+.grade-results-row:nth-child(even) {
+    background-color: #FAFAFA;
+}
+
+.grade-results-row td {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: 1px solid #E0E0E0;
+    text-align: center;
+    font-weight: 500;
+}
+
+.grade-subject-name {
+    font-weight: 700;
+    color: var(--primary-color);
+    text-align: left;
+}
+
+.grade-score {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+.grade-overall {
+    color: var(--accent-color);
+    font-weight: 700;
+    font-size: var(--font-size-large);
+}
+
+.grade-status-badge {
+    border-radius: var(--border-radius);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-weight: 700;
+    letter-spacing: var(--letter-spacing-heading);
+    display: inline-block;
+    transition: var(--transition-smooth);
+}
+
+.grade-status-badge:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.grade-failed {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 2px solid #f5c6cb;
+}
+
+.grade-acceptable {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 2px solid #ffeaa7;
+}
+
+.grade-excellent {
+    background-color: #d4edda;
+    color: #155724;
+    border: 2px solid #c3e6cb;
+}
+
+.grade-status-failed {
+    background-color: #ffe0e0;
+}
+
+.grade-status-acceptable {
+    background-color: #fffaf0;
+}
+
+.grade-status-excellent {
+    background-color: #f0fff4;
+}
+
+/* ======================== */
+/* RESPONSIVE DESIGN       */
+/* ======================== */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: var(--spacing-md);
+        padding: var(--spacing-md);
+    }
+
+    .nav-menu {
+        justify-content: center;
+        gap: var(--spacing-md);
+    }
+
+    .logo {
+        font-size: var(--font-size-xl);
+    }
+
+    .hero {
+        padding: var(--spacing-xl) var(--spacing-md);
+        margin: var(--spacing-md) 0;
+    }
+
+    .hero-title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .hero-subtitle {
+        font-size: var(--font-size-base);
+    }
+
+    .container {
+        padding: var(--spacing-md);
+    }
+
+    .section {
+        padding: var(--spacing-lg);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .section-title {
+        font-size: var(--font-size-xl);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .preferences-container {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    .preferences-group {
+        padding: var(--spacing-md);
+    }
+
+    .profile-table {
+        font-size: 0.9rem;
+    }
+
+    .profile-table th,
+    .profile-table td {
+        padding: var(--spacing-sm);
+    }
+
+    .footer-content p {
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .btn-primary {
+        width: 100%;
+        padding: var(--spacing-md);
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --font-size-base: 0.95rem;
+        --font-size-2xl: 1.75rem;
+        --font-size-3xl: 2rem;
+        --spacing-lg: 1.5rem;
+        --spacing-xl: 2rem;
+    }
+
+    .navbar {
+        gap: var(--spacing-sm);
+    }
+
+    .nav-menu {
+        gap: var(--spacing-sm);
+    }
+
+    .nav-link {
+        font-size: 0.9rem;
+        padding: var(--spacing-xs) var(--spacing-xs);
+    }
+
+    .logo {
+        font-size: var(--font-size-large);
+    }
+
+    .hero {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .avatar {
+        width: 100px;
+        height: 100px;
+    }
+
+    .hero-title {
+        font-size: var(--font-size-xl);
+    }
+
+    .section-title {
+        font-size: var(--font-size-large);
+    }
+
+    .detail-card h3 {
+        font-size: var(--font-size-base);
+    }
+
+    .preference-subtitle {
+        font-size: var(--font-size-base);
+    }
+
+    /* Grade Calculator Responsive */
+    .grade-input-container {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .grade-form-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+
+    .grade-button-group {
+        flex-direction: column;
+    }
+
+    .grade-btn-action {
+        width: 100%;
+    }
+
+    .grade-results-table {
+        font-size: 0.9rem;
+    }
+
+    .grade-results-row td,
+    .grade-results-header-row th {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .grade-overall {
+        font-size: var(--font-size-base);
+    }
+}
+
+/* ======================== */
+/* ACCESSIBILITY           */
+/* ======================== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (prefers-contrast: more) {
+    :root {
+        --primary-color: #000000;
+        --secondary-color: #003333;
+        --text-dark: #000000;
+        --border-color: #000000;
+    }
+}

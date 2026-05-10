@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Profile & Preferences</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <h1 class="logo">Ramos-Act5-6</h1>
+            <ul class="nav-menu" id="navMenu"></ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="60" r="60" fill="#006666"/>
+                <circle cx="60" cy="35" r="15" fill="#E8F4F8"/>
+                <path d="M 30 65 Q 60 75 90 65 L 90 85 Q 60 95 30 85 Z" fill="#E8F4F8"/>
+            </svg>
+            <h2 class="hero-title">Welcome to My Profile</h2>
+            <p class="hero-subtitle">Creative professional passionate about web design and user experience</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- About Me Section -->
+        <section id="profile" class="section">
+            <h2 class="section-title">About Me</h2>
+            <div class="section-content">
+                <p>Hello! I'm a dedicated professional with a passion for creating beautiful, functional digital experiences. With expertise in web design, development, and user experience, I strive to bring innovative solutions to every project.</p>
+                <p>When I'm not working, you'll find me exploring new design trends, contributing to open-source projects, or enjoying the outdoors. I believe in continuous learning and staying updated with the latest industry standards.</p>
+            </div>
+        </section>
+
+        <!-- Personal Details Section -->
+        <section class="section">
+            <h2 class="section-title">My Profile Information</h2>
+            <table class="profile-table">
+                <thead>
+                    <tr id="profileHeaders"></tr>
+                </thead>
+                <tbody id="profileBody"></tbody>
+            </table>
+        </section>
+
+        <!-- Update Preferences Section -->
+        <section id="preferences" class="section">
+            <h2 class="section-title">Update Your Preferences</h2>
+            <form class="preference-form" id="prefForm"></form>
+        </section>
+
+        <!-- Grade Calculator Section -->
+        <section id="gradesSection" class="section grade-calculator-section">
+            <h2 class="section-title">Grade Calculator</h2>
+            
+            <div id="gradeMessage" class="grade-message" style="display: none;"></div>
+
+            <!-- Subjects Input -->
+            <div class="grade-setup-container">
+                <div class="grade-input-group grade-setup-group">
+                    <label for="subjectsInput" class="grade-label grade-setup-label">
+                        Enter 3 Subjects (comma-separated)
+                    </label>
+                    <input 
+                        type="text" 
+                        id="subjectsInput" 
+                        class="grade-input grade-setup-input" 
+                        placeholder="e.g., Mathematics, English, Science"
+                    >
+                    <button id="addSubjectBtn" class="btn-primary grade-btn-setup">Add Subjects</button>
+                </div>
+            </div>
+
+            <!-- Grade Input Form (Dynamic) -->
+            <div id="gradeInputContainer" class="grade-input-container"></div>
+
+            <!-- Action Buttons -->
+            <div class="grade-button-group" id="gradeButtonGroup" style="display: none;">
+                <button id="calculateGradesBtn" class="btn-primary grade-btn-action">Calculate Grades</button>
+                <button id="resetGradesBtn" class="btn-secondary grade-btn-action">Reset Form</button>
+                <button id="clearStorageBtn" class="btn-tertiary grade-btn-action">Clear Storage</button>
+            </div>
+
+            <!-- Results Display (Dynamic) -->
+            <div id="gradeResultsContainer" class="grade-results-container"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Made with ♥ for 100€. Find me on <a href="https://github.com/edelweiss6776" class="social-link">GitHub</a>.</p>
+        </div>
+    </footer>
+
+    <!-- External Scripts -->
+    <script src="grades.js"></script>
+
+    <!-- Profile & Navigation Script -->
+    <script>
+        // Configuration
+        const CONFIG = {
+            storage: 'profile',
+            themes: {
+                '#home': 'theme-home',
+                '#profile': 'theme-profile',
+                '#preferences': 'theme-preferences'
+            },
+            backgrounds: {
+                'theme-home': `linear-gradient(135deg, rgba(74, 144, 226, 0.15) 0%, rgba(74, 144, 226, 0.1) 100%), url('images/bg-home.jpg')`,
+                'theme-profile': `linear-gradient(135deg, rgba(226, 86, 74, 0.15) 0%, rgba(226, 86, 74, 0.1) 100%), url('images/bg-profile.jpg')`,
+                'theme-preferences': `linear-gradient(135deg, rgba(64, 199, 119, 0.15) 0%, rgba(64, 199, 119, 0.1) 100%), url('images/bg-preferences.jpg')`
+            },
+            nav: [
+                { href: '#home', label: 'Home', icon: '🏠' },
+                { href: '#profile', label: 'Profile', icon: '👤' },
+                { href: '#preferences', label: 'Preferences', icon: '⭐' }
+            ],
+            profileFields: [
+                { key: 'name', label: 'Name', default: '' },
+                { key: 'email', label: 'Email', default: '' },
+                { key: 'hobby', label: 'Favorite Hobby', default: '' },
+                { key: 'bio', label: 'Short Bio', default: '' }
+            ],
+            formFields: [
+                { id: 'name', label: 'Name:', type: 'text', placeholder: '', storage: 'name' },
+                { id: 'email', label: 'Email:', type: 'email', placeholder: '', storage: 'email' },
+                { id: 'hobby', label: 'Favorite Hobby:', type: 'select', options: ['Reading', 'Gaming', 'Hiking', 'Coding'], storage: 'hobby' },
+                { id: 'bio', label: 'Short Bio:', type: 'textarea', placeholder: '', storage: 'bio' }
+            ]
+        };
+
+        // Utilities
+        const storage = {
+            get: (key, defaults = {}) => JSON.parse(localStorage.getItem(CONFIG.storage)) || defaults,
+            set: (key, value) => {
+                const data = storage.get(key);
+                data[key] = value;
+                localStorage.setItem(CONFIG.storage, JSON.stringify(data));
+            },
+            update: (data) => localStorage.setItem(CONFIG.storage, JSON.stringify(data))
+        };
+
+        const ui = {
+            buildNav: () => {
+                const menu = document.getElementById('navMenu');
+                CONFIG.nav.forEach(({ href, label, icon }) => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<a href="${href}" class="nav-link" data-theme="${CONFIG.themes[href]}">${icon}${label}</a>`;
+                    menu.appendChild(li);
+                });
+            },
+            buildProfile: (data) => {
+                // Headers
+                const headers = CONFIG.profileFields.map(f => `<th>${f.label}</th>`).join('');
+                document.getElementById('profileHeaders').innerHTML = headers;
+                // Body
+                const row = CONFIG.profileFields.map(f => `<td id="p-${f.key}">${data[f.key] || f.default}</td>`).join('');
+                document.getElementById('profileBody').innerHTML = `<tr>${row}</tr>`;
+            },
+            buildForm: (data) => {
+                const form = document.getElementById('prefForm');
+                CONFIG.formFields.forEach(field => {
+                    const group = document.createElement('div');
+                    group.className = 'form-group';
+                    
+                    let input = '';
+                    if (field.type === 'select') {
+                        input = `<select id="${field.id}" name="${field.id}">${field.options.map(o => `<option value="${o}">${o}</option>`).join('')}</select>`;
+                    } else if (field.type === 'textarea') {
+                        input = `<textarea id="${field.id}" name="${field.id}" placeholder="${field.placeholder}"></textarea>`;
+                    } else {
+                        input = `<input type="${field.type}" id="${field.id}" name="${field.id}" placeholder="${field.placeholder}">`;
+                    }
+                    
+                    group.innerHTML = `<label for="${field.id}">${field.label}</label>${input}`;
+                    form.appendChild(group);
+                });
+                
+                const btn = document.createElement('button');
+                btn.type = 'submit';
+                btn.className = 'btn-primary';
+                btn.textContent = 'Save Preferences';
+                form.appendChild(btn);
+            },
+            updateProfile: (data) => {
+                CONFIG.profileFields.forEach(f => {
+                    const el = document.getElementById(`p-${f.key}`);
+                    if (el) el.textContent = data[f.key] || f.default;
+                });
+                // Update About Me section with bio
+                if (data.bio) {
+                    document.querySelector('.section-content').innerHTML = `<p class="bio-text">${data.bio}</p>`;
+                }
+            }
+        };
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = storage.get(CONFIG.storage);
+            
+            ui.buildNav();
+            ui.buildProfile(data);
+            ui.buildForm(data);
+            
+            // Set initial background on home section
+            document.body.style.backgroundImage = CONFIG.backgrounds['theme-home'];
+            document.body.className = 'theme-home';
+            
+            // Load saved data into form and About Me section
+            CONFIG.formFields.forEach(field => {
+                const el = document.getElementById(field.id);
+                if (el && data[field.storage]) {
+                    el.value = data[field.storage];
+                }
+            });
+            
+            // Load bio into About Me section
+            if (data.bio) {
+                document.querySelector('.section-content').innerHTML = `<p class="bio-text">${data.bio}</p>`;
+            }
+            
+            // Nav theme switching on click
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    const theme = link.dataset.theme;
+                    document.body.className = theme;
+                    document.body.style.backgroundImage = CONFIG.backgrounds[theme];
+                });
+            });
+            
+            // Auto theme switching on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const sectionId = entry.target.id;
+                        const themeMap = {
+                            'home': 'theme-home',
+                            'profile': 'theme-profile',
+                            'preferences': 'theme-preferences'
+                        };
+                        if (themeMap[sectionId]) {
+                            const theme = themeMap[sectionId];
+                            document.body.className = theme;
+                            document.body.style.backgroundImage = CONFIG.backgrounds[theme];
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            document.querySelectorAll('section[id]').forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Form submission
+            document.getElementById('prefForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const newData = {};
+                CONFIG.formFields.forEach(field => {
+                    newData[field.storage] = document.getElementById(field.id).value;
+                });
+                storage.update(newData);
+                ui.updateProfile(newData);
+                alert('Preferences saved!');
+            });
+        });
+    </script>
+</body>
+</html>
